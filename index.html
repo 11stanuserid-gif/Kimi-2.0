@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Developer Operating System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="ambient ambient-c"></div>
+
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar glass-panel" id="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-row">
+            <button class="ghost-icon" id="sidebarToggle" aria-label="Toggle sidebar">
+              <span></span><span></span><span></span>
+            </button>
+            <div class="brand-mark">
+              <div class="brand-orb"></div>
+              <div>
+                <p class="eyebrow">AI DEVELOPER OS</p>
+                <h1>Nebula Forge</h1>
+              </div>
+            </div>
+          </div>
+
+          <button class="primary-button full-width" id="newProjectBtn">
+            <span class="button-glow"></span>
+            <span>+ New Project</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="section-label">Workspace</p>
+          <nav class="nav-list">
+            <button class="nav-item active">Mission Control</button>
+            <button class="nav-item">Project Files</button>
+            <button class="nav-item">Deployments</button>
+            <button class="nav-item">Integrations</button>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-header-inline">
+            <p class="section-label">Project History</p>
+            <span class="small-pill" id="historyCount">03</span>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+
+        <div class="sidebar-section agents-list-wrap">
+          <p class="section-label">Agents Online</p>
+          <div class="agent-mini-list" id="agentMiniList"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="nav-item subtle">Settings</button>
+          <button class="nav-item subtle">Billing</button>
+        </div>
+      </aside>
+
+      <div class="vertical-resizer" id="verticalResizer"></div>
+
+      <main class="main-grid" id="mainGrid">
+        <section class="workspace-column">
+          <header class="topbar glass-panel">
+            <div>
+              <p class="eyebrow">Autonomous Product Engineering</p>
+              <h2>Build apps with a live multi-agent operating system</h2>
+            </div>
+
+            <div class="topbar-actions">
+              <div class="segmented-control" id="modeToggle">
+                <button class="segment active" data-mode="swarm">Swarm Mode</button>
+                <button class="segment" data-mode="single">Single Agent</button>
+              </div>
+              <button class="secondary-button" id="deployBtn">Deploy</button>
+              <button class="primary-button" id="exportBtn">
+                <span class="button-glow"></span>
+                <span>Export</span>
+              </button>
+            </div>
+          </header>
+
+          <section class="hero-card glass-panel">
+            <div class="hero-copy">
+              <div class="hero-title-row">
+                <span class="hero-badge pulse-dot"></span>
+                <span class="hero-badge-text">Live orchestration active</span>
+              </div>
+              <h3>Turn one idea into architecture, code, preview, and deployment.</h3>
+              <p>
+                This workspace feels like a premium AI engineering company in the browser — not a chatbot.
+              </p>
+            </div>
+            <div class="metric-strip">
+              <div class="metric-card">
+                <span>Agents</span>
+                <strong id="metricAgents">07</strong>
+              </div>
+              <div class="metric-card">
+                <span>Files</span>
+                <strong id="metricFiles">00</strong>
+              </div>
+              <div class="metric-card">
+                <span>Runtime</span>
+                <strong id="metricRuntime">0.0s</strong>
+              </div>
+              <div class="metric-card">
+                <span>Deploy</span>
+                <strong id="metricDeploy">Pending</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="composer glass-panel">
+            <div class="composer-row">
+              <textarea id="promptInput" rows="3" placeholder="Describe the app you want to build..."></textarea>
+              <button class="primary-button launch-button" id="runPromptBtn">
+                <span class="button-glow"></span>
+                <span>Launch Build</span>
+              </button>
+            </div>
+            <div class="composer-footer">
+              <div class="quick-prompts">
+                <button class="chip">Food delivery app + admin dashboard</button>
+                <button class="chip">SaaS CRM with analytics</button>
+                <button class="chip">AI habit tracker mobile app</button>
+              </div>
+              <div class="live-status">
+                <span class="status-dot"></span>
+                <span id="systemStatusText">Ready for orchestration</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="workspace-tabs glass-panel">
+            <div class="tabs-row" id="workspaceTabs">
+              <button class="tab active" data-tab="mission">Mission Feed</button>
+              <button class="tab" data-tab="files">Live Files</button>
+              <button class="tab" data-tab="editor">Code Editor</button>
+            </div>
+
+            <div class="tab-panels">
+              <div class="tab-panel active" id="panel-mission">
+                <div class="conversation-feed" id="conversationFeed"></div>
+                <div class="agents-board" id="agentsBoard"></div>
+              </div>
+
+              <div class="tab-panel" id="panel-files">
+                <div class="files-layout">
+                  <div class="file-tree glass-subpanel">
+                    <div class="subpanel-header">
+                      <span>Generated File Tree</span>
+                      <span class="small-pill" id="fileCountBadge">0</span>
+                    </div>
+                    <div class="file-list" id="fileList"></div>
+                  </div>
+                  <div class="file-stream glass-subpanel">
+                    <div class="subpanel-header">
+                      <span>Live Generation Stream</span>
+                      <span class="small-pill">real-time</span>
+                    </div>
+                    <div class="stream-list" id="streamList"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="panel-editor">
+                <div class="editor-shell glass-subpanel">
+                  <div class="editor-header">
+                    <div class="editor-breadcrumb" id="editorBreadcrumb">/workspace/README</div>
+                    <div class="editor-actions">
+                      <button class="mini-button">Format</button>
+                      <button class="mini-button">Explain</button>
+                    </div>
+                  </div>
+                  <div class="code-editor" id="codeEditor"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="preview-column glass-panel">
+          <div class="preview-header">
+            <div>
+              <p class="eyebrow">Live Preview</p>
+              <h3>Runtime browser</h3>
+            </div>
+            <div class="preview-actions">
+              <div class="device-switch">
+                <button class="device active" data-device="desktop">Desktop</button>
+                <button class="device" data-device="tablet">Tablet</button>
+                <button class="device" data-device="mobile">Mobile</button>
+              </div>
+              <button class="mini-button" id="refreshPreviewBtn">Refresh</button>
+            </div>
+          </div>
+
+          <div class="preview-browser" id="previewBrowser">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url" id="browserUrl">https://preview.local/app/food-delivery</div>
+            </div>
+            <div class="preview-stage" id="previewStage">
+              <iframe id="previewFrame" title="Generated app preview"></iframe>
+              <div class="preview-overlay" id="previewOverlay">
+                <div class="loader-ring"></div>
+                <p>Compiling preview...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-insights">
+            <div class="insight-card glass-subpanel">
+              <span>Current route</span>
+              <strong id="routeLabel">/customer/home</strong>
+            </div>
+            <div class="insight-card glass-subpanel">
+              <span>Responsive score</span>
+              <strong>96/100</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="terminal-panel glass-panel" id="terminalPanel">
+        <div class="terminal-resizer" id="terminalResizer"></div>
+        <div class="terminal-header">
+          <div>
+            <p class="eyebrow">Runtime Console</p>
+            <h3>Terminal + build logs</h3>
+          </div>
+          <div class="terminal-actions">
+            <span class="small-pill" id="terminalState">idle</span>
+            <button class="mini-button" id="clearTerminalBtn">Clear</button>
+          </div>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+      </section>
+    </div>
+
+    <template id="conversationUserTemplate">
+      <article class="chat-row user-row">
+        <div class="chat-avatar user-avatar">U</div>
+        <div class="chat-bubble user-bubble">
+          <p class="eyebrow">User Prompt</p>
+          <h4></h4>
+        </div>
+      </article>
+    </template>
+
+    <template id="conversationAgentTemplate">
+      <article class="chat-row ai-row">
+        <div class="chat-avatar ai-avatar">AI</div>
+        <div class="chat-bubble ai-bubble">
+          <div class="bubble-header">
+            <p class="eyebrow"></p>
+            <span class="streaming-dot"></span>
+          </div>
+          <div class="bubble-content"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
